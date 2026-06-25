@@ -53,6 +53,7 @@ spec:
           args:
             - --health-probe-bind-address=:8081
             - --metrics-bind-address=:8443
+            - --pprof-bind-address=:6060
             - --metrics-secure=true
             - --leader-elect
           image: controller:latest
@@ -68,6 +69,8 @@ spec:
               containerPort: 8081
             - name: metrics
               containerPort: 8443
+            - name: pprof
+              containerPort: 6060
           livenessProbe:
             httpGet:
               path: /healthz

@@ -304,6 +304,7 @@ spec:
               - args:
                 - --health-probe-bind-address=:8081
                 - --metrics-bind-address=:8443
+                - --pprof-bind-address=:6060
                 - --metrics-secure=true
                 - --leader-elect
                 command:
@@ -332,6 +333,8 @@ spec:
                   name: health
                 - containerPort: 8443
                   name: metrics
+                - containerPort: 6060
+                  name: pprof
                 readinessProbe:
                   httpGet:
                     path: /readyz

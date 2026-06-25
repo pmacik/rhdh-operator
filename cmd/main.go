@@ -52,6 +52,7 @@ func init() {
 
 func main() {
 	var metricsAddr string
+	var pprofAddr string
 	var enableLeaderElection bool
 	var probeAddr string
 	var secureMetrics bool
@@ -59,6 +60,8 @@ func main() {
 	var enableCacheLabelFilter bool
 	flag.StringVar(&metricsAddr, "metrics-bind-address", ":8080",
 		"The address the metrics endpoint binds to. Use 0 to disable the metrics service.")
+	flag.StringVar(&pprofAddr, "pprof-bind-address", "0",
+		"The address the pprof endpoint binds to. Use 0 to disable the pprof service.")
 	flag.StringVar(&probeAddr, "health-probe-bind-address", ":8081", "The address the probe endpoint binds to.")
 	flag.BoolVar(&enableLeaderElection, "leader-elect", false,
 		"Enable leader election for controller manager. "+
@@ -182,6 +185,11 @@ func main() {
 		mgrOpts.Cache.ByObject[&corev1.ConfigMap{}] = cache.ByObject{
 			Label: extConfigLabelSelector,
 		}
+	}
+
+	if pprofAddr != "0" {
+		setupLog.Info("Enabling pprof endpoint", "address", pprofAddr)
+		mgrOpts.PprofBindAddress = pprofAddr
 	}
 
 	mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), mgrOpts)
